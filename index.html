@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>To：曹姐</title>
+<style>
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    background:#fffaf5;
+    overflow:hidden;
+    font-family:"楷体","SimKai",serif;
+  }
+  /* 顶部标题区 */
+  header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:120px;
+    background:linear-gradient(to right,#ffe4e1,#fffaf5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  }
+  header img{
+    height:80px;
+    width:80px;
+    border-radius:10px;
+    object-fit:cover;
+  }
+  header h1{
+    font-size:38px;
+    color:#c03a2b;
+    margin:0;
+  }
+
+  /* 消息框样式 */
+  .msg{
+    position:absolute;
+    padding:15px 25px;
+    border-radius:10px;
+    box-shadow:0 0 8px rgba(0,0,0,0.25);
+    color:#333;
+    max-width:320px;
+    opacity:0;
+    animation:fadeMove 5s ease forwards;
+    font-size:18px;
+    background-color:#fff;
+  }
+  @keyframes fadeMove {
+    0%   {opacity:0; transform:translateY(20px);}
+    10%  {opacity:1;}
+    90%  {opacity:1;}
+    100% {opacity:0; transform:translateY(-20px);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="caojie.jpg" alt="曹姐">
+  <h1>To：曹姐</h1>
+</header>
+
+<script>
+const texts = [
+  "记得喝水！","记得照顾好自己！","天气真好～","好好吃饭","早点休息！","别感冒～",
+  "保持微笑～","今天也要元气满满！","心情不好时出去走走。","别忘了伸懒腰。",
+  "相信自己可以做到。","今天的你也很棒！","偶尔放慢脚步没关系。","注意休息，别总熬夜。",
+  "早点睡，晚安啦。","今天有好好吃早餐吗？","别让焦虑打败自己。","愿你每天都被温柔对待。",
+  "不开心也没关系，慢慢来。","每一天都值得期待。","努力的样子真的很好看。",
+  "给自己一点掌声。","记得常常看看天空。","保持好奇，拥抱生活。","祝你今天好运连连！",
+  "忙碌之余也要放松一下。","做喜欢的事吧。","温柔对待自己。","再小的进步也是前进。",
+  "学会说“没关系”。","累了就好好休息。","深呼吸，让自己平静。","愿你心情晴朗。",
+  "别急，慢慢来。","你的努力别人都看得到。","有点小确幸也挺好。","对自己好一点。",
+  "保持乐观，总会有转机。","希望今天的你被温柔包围。","生活会慢慢变好的。",
+  "尽情去爱，去生活。","相信努力的意义。","不论今天怎样，明天会更好。",
+  "你值得被喜欢。","放心去做吧，你可以的。","笑一笑，没什么大不了。",
+  "世界会因你而更好。","感谢生活给予的一切。","别忘了联系朋友聊聊天。",
+  "今天也要开开心心！","用心记录生活的小美好。"
+];
+
+function createMsg(){
+  const msg = document.createElement("div");
+  msg.className = "msg";
+  msg.textContent = texts[Math.floor(Math.random()*texts.length)];
+  msg.style.backgroundColor = `hsl(${Math.random()*360},70%,85%)`;
+
+  const w = window.innerWidth - 300;
+  const h = window.innerHeight - 200; // 避开顶部区域
+  msg.style.left = Math.random()*w + "px";
+  msg.style.top = 120 + Math.random()*h + "px";
+
+  document.body.appendChild(msg);
+  setTimeout(()=>msg.remove(),5000);
+}
+
+setInterval(createMsg,200);
+</script>
+
+</body>
+</html>
